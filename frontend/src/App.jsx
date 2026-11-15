@@ -1,16 +1,14 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-import FaceExpression from "./features/Expression/components/FaceExpression";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./app.routes.jsx";
+import { AuthProvider } from "./features/auth/auth.context.jsx";
+import "./features/shared/styles/globle.scss";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-   <FaceExpression />
-  )
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;
